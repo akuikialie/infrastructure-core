@@ -51,7 +51,7 @@ services:
     environment:
       PMA_HOST: mariadb # Usa o nome do serviço para resolução interna
       PMA_USER: ${MARIADB_USER}
-      PMA_PASSWORD: ${MARIADB_PASS}
+      PMA_PASSWORD: ${MARIADB_PASSWORD}
     ports:
       - "8881:80"
     networks:
