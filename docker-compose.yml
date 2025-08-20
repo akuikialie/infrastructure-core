@@ -28,53 +28,9 @@ services:
     networks:
       - infrastructure-network
 
-  mariadb:
-    image: mariadb:latest
-    container_name: infra_mariadb
-    restart: always
-    environment:
-      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
-      MARIADB_DATABASE: ${MARIADB_DB}
-      MARIADB_USER: ${MARIADB_USER}
-      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
-    ports:
-      - "33061:3306"
-    volumes:
-      - mariadb_data:/var/lib/mysql
-    networks:
-      - infrastructure-network
-
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
-    container_name: infra_phpmyadmin
-    restart: always
-    environment:
-      PMA_HOST: mariadb # Usa o nome do serviço para resolução interna
-      PMA_USER: ${MARIADB_USER}
-      PMA_PASSWORD: ${MARIADB_PASSWORD}
-    ports:
-      - "8881:80"
-    networks:
-      - infrastructure-network
-
-  redis:
-    image: redis
-    container_name: infra_redis
-    restart: unless-stopped
-    ports:
-      - "63791:6379"
-    volumes:
-      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
-      - redis_data:/data
-    command: redis-server /usr/local/etc/redis/redis.conf
-    networks:
-      - infrastructure-network
-
 volumes:
   pgdb_data:
   pgadmin_data:
-  mariadb_data:
-  redis_data:
 
 networks:
   infrastructure-network:
